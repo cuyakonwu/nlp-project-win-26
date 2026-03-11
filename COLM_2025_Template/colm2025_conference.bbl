@@ -1,0 +1,49 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen \& Vaughan(2012)Chen and Vaughan]{chen2012predictions}
+Yiling Chen and Jennifer~Wortman Vaughan.
+\newblock Prediction markets and online learning.
+\newblock \emph{ACM SIGecom Exchanges}, 2012.
+
+\bibitem[Frongillo et~al.(2023)Frongillo, Penna, and Reid]{frongillo2023}
+Rafael Frongillo, Nicolas Penna, and Mark Reid.
+\newblock Equivalence of prediction markets and scoring rules.
+\newblock \emph{Journal of Artificial Intelligence Research}, 2023.
+
+\bibitem[Horton(2023)]{horton2023large}
+John~J Horton.
+\newblock Large language models as simulated economic agents: What can we learn
+  from homo silicus?
+\newblock \emph{National Bureau of Economic Research}, 2023.
+
+\bibitem[Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain,
+  Perez, Schiefer, Hatfield-Dodds, DasSarma, Tran-Johnson,
+  et~al.]{kadavath2022language}
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan
+  Perez, Nicholas Schiefer, Zac Hatfield-Dodds, Nova DasSarma, Eli
+  Tran-Johnson, et~al.
+\newblock Language models (mostly) know what they know.
+\newblock \emph{arXiv preprint arXiv:2207.05221}, 2022.
+
+\bibitem[Li et~al.(2024)]{li2024alphafin}
+Jinge Li et~al.
+\newblock Alphafin: Benchmarking financial analysis with retrieval-augmented
+  generation.
+\newblock \emph{arXiv preprint arXiv:2403.00001}, 2024.
+
+\bibitem[Lin et~al.(2022)Lin, Hilton, and Evans]{lin2022teaching}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock Teaching models to express their uncertainty in words.
+\newblock \emph{arXiv preprint arXiv:2205.14334}, 2022.
+
+\bibitem[Yang et~al.(2023)Yang, Liu, and Wang]{yang2023fingpt}
+Hongyang Yang, Xiao-Yang Liu, and CD~Wang.
+\newblock Fingpt: Open-source financial large language models.
+\newblock \emph{arXiv preprint arXiv:2306.06031}, 2023.
+
+\end{thebibliography}

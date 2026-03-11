@@ -109,7 +109,9 @@ function App() {
             </div>
 
             <div className="article-body">
-              <p>{activeArticle.body}</p>
+              {activeArticle.body.split('\n').filter(p => p.trim() !== '').map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
           </article>
 

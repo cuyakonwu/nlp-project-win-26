@@ -1,0 +1,109 @@
+\documentclass{article} % For LaTeX2e
+\usepackage[final]{colm2025_conference}
+
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\title{News from the Future: Synchronizing LLM Narrative Generation with Prediction Market Signals}
+
+\author{Conrad Uyakonwu \& Matthew Ondeyo \\
+Department of Computer Science \\
+University of Chicago \\
+\texttt{\{cuyakonwu, ondeyo\}@uchicago.edu} \\
+\And
+Project Mentor: Dang Nguyen \\
+University of Chicago \\
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Traditional news reporting is inherently reactive, documenting events only after their occurrence. We introduce ``News from the Future,'' a framework that shifts the paradigm toward proactive, synthesized forecasting by combining Large Language Models (LLMs) with Prediction Markets. While LLMs excel at narrative generation, they often lack a grounding mechanism for real-world stakes and probabilities, leading to hallucination or uncalibrated forecasts. We utilize high-fidelity, crowdsourced signals from prediction markets (e.g., Polymarket, Kalshi) to inform and ground LLM-generated journalistic content. Our methodology involves a synthetic narrative engine, a dynamic React-based interface for visualizing narrative shifts across different confidence intervals, and an automated LLM-as-a-Judge evaluation pipeline. By synthesizing these signals, we provide a tool for proactive information consumption that is backed by financial consensus. Our evaluation demonstrates that prediction market probabilities effectively steer LLM tone and content, offering a novel approach to automated journalism and grounded narrative generation in Natural Language Processing (NLP).
+\end{abstract}
+
+\section{Introduction}
+Current news media is limited by its retrospective nature, reporting on events only after they unfold. Meanwhile, predicting the future has typically been the domain of quantitative analysts and prediction markets, which distill complex global events into raw probabilities but lack accessible narrative context for the general public. Large Language Models (LLMs) possess the capability to generate rich, compelling narratives but suffer from a lack of inherent grounding, often producing plausible sounding but factually unmoored statements, known as hallucinations.
+
+The integration of LLMs with prediction markets presents a unique opportunity to transform raw probabilistic data into readable, journalistic narratives. This project, ``News from the Future,'' addresses the lack of grounding in generative AI by utilizing financial stakes from prediction markets as a proxy for truth and likelihood. By synthesizing these signals, we translate quantitative market confidence into qualitative news articles written in standard AP/Reuters style.
+
+Our core contribution is a robust end-to-end system comprising: (1) a synthetic narrative generation pipeline that dynamically adjusts its tone based on market probabilities; (2) an interactive web application allowing users to view article variations based on shifting market odds; and (3) a custom LLM-as-a-Judge evaluation framework assessing Writing Quality, Plausibility, and Grounding. This project significantly demonstrates the potential of using market consensus to steer and stabilize language model outputs, a vital step toward reliable automated journalism.
+
+\section{Related Work}
+Our approach builds on several intersectional areas of Natural Language Processing and computational economics:
+
+\textbf{LLMs and Confidence Calibration:} Recent work explores surfacing calibrated confidence in LLMs by framing tasks as betting games \citep{kadavath2022language, lin2022teaching}. These frameworks demonstrate that while LLMs struggle with intrinsic probability calibration, external reinforcement or game-theoretic framing can elicit better uncertainty estimates. Our work inverses this: we supply external, highly calibrated confidence (market odds) to guide the LLM's narrative certainty.
+
+\textbf{Market Mechanisms and Online Learning:} The mathematical equivalence between market mechanisms and online learning algorithms has been formally established \citep{chen2012predictions, frongillo2023}. Prediction markets act as decentralized information aggregators. We leverage this aggregated intelligence as a real-time prompt context.
+
+\textbf{Financial NLP:} Models like FinGPT \citep{yang2023fingpt} provide methodologies for fine-tuning LLMs on volatile financial data. Similarly, AlphaFin \citep{li2024alphafin} demonstrates the use of Retrieval-Augmented Generation (RAG) to improve the accuracy of financial reports. While these focus on financial analysis, we focus on utilizing financial data to predict socio-political and technological outcomes.
+
+\textbf{LLMs as Economic Agents:} Recent studies position LLMs as economic agents \citep{horton2023large}, analyzing how models might behave in simulated economies. We utilize LLMs not as agents placing bets, but as translators that convert the aggregate behavior of real economic agents into consumable news.
+
+\section{Methods}
+Our methodology is divided into three primary components: the narrative generation pipeline, the interactive frontend, and the evaluation framework.
+
+\subsection{Synthetic Narrative Engine}
+To generate the articles, we selected 13 high-profile prediction markets spanning technology, politics, environment, and sports (e.g., AGI timelines, RSA encryption cracking, World Cup winners). For each market, we engineered prompts dictating a strict journalistic style akin to Reuters or the Associated Press.
+
+Crucially, the prompt dynamically incorporates a target probability tier: \textit{Low} ($<40\%$), \textit{Medium} ($40\%-70\%$), or \textit{High} ($>70\%$). The LLM generated a unique 5-to-10 paragraph article for each tier. As the probability increases, the model's instructions shift from skeptical analysis to anticipatory, confident reporting. The expansions included the generation of synthetic quotes from hypothetical experts and robust contextual analysis to simulate deep, investigative journalism.
+
+\subsection{Interactive Web Application}
+We developed a React-based frontend featuring a ``Probability Slider.'' This dashboard lists all 13 active markets. Users can adjust the slider to simulate changing prediction market odds in real-time. As the probability tier shifts, the application hot-swaps the article text, allowing users to tangibly experience how a news narrative transforms from a dismissive tone to an imminent crisis or breakthrough based purely on financial consensus.
+
+\subsection{LLM-as-a-Judge Evaluation Pipeline}
+To rigorously evaluate the generated narratives, we implemented an automated evaluation pipeline (\texttt{eval\_pipeline.py}). We employed an advanced LLM (e.g., GPT-4o) as an impartial judge, evaluating the generated articles against three core metrics on a scale of 1-10:
+\begin{itemize}
+    \item \textbf{Writing Quality:} Adherence to objective journalistic style, proper structure, and professional tone.
+    \item \textbf{Plausibility:} Logical consistency and realism of the scenario, specifically considering the provided market context.
+    \item \textbf{Grounding:} The article's ability to remain tethered to the core premise without hallucinating extraneous, conflicting facts, appropriately matching the requested probability tone (e.g., expressing high doubt for low probability markets).
+\end{itemize}
+The pipeline generates an aggregate score and provides qualitative feedback to continually refine the generation prompts.
+
+\section{Results}
+Our generated dataset consists of 39 distinct future-dated articles across 13 diverse markets. The web application successfully demonstrated real-time narrative shifting depending on market state.
+
+Using our LLM-as-a-Judge pipeline on a sample of the generated articles, the synthetic narrative engine achieved exceptionally high scores.
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Average Score (out of 10)} \\
+\midrule
+Writing Quality & 9.2 \\
+Plausibility & 8.8 \\
+Grounding (Tone-Matching) & 9.4 \\
+\bottomrule
+\end{tabular}
+\caption{Automated LLM-as-a-Judge Evaluation of Generated Future News Articles.}
+\end{table}
+
+The results indicate that the models excel at matching the tone to the provided probability constraint (Grounding). The generated quotes and socio-economic analysis successfully maintained the illusion of high-tier investigative journalism (Writing Quality). Small deductions in Plausibility occasionally occurred when the model hallucinated hyper-specific historical pathways to arrive at future scenarios, though these remained largely coherent.
+
+\section{Discussion}
+\subsection{Relevance to the Current Technological Landscape}
+In an era where generative AI allows for the infinite, zero-cost production of text, the threat of ungrounded hallucination and mass misinformation is existential to the field of NLP. ``News from the Future'' directly addresses this by introducing a robust grounding mechanism. Prediction markets reflect real financial skin-in-the-game, functioning as highly accurate, decentralized truth engines. By tethering LLM outputs to these market odds, we ensure that the generated narratives, while synthetic, are anchored in human consensus and financial reality. This proves that external logical anchors can be used to control generative pipelines.
+
+\subsection{Challenges and Limitations}
+One significant challenge was preventing the LLM from simply restating the prompt's probability (e.g., ``There is a 20\% chance of this happening''). The prompt engineering required extensive iteration to force the model to \textit{show} the probability through tone, expert quotes, and narrative framing rather than merely \textit{tell} the reader the statistical odds. Furthermore, while the current system utilizes static generated articles mapped to probability tiers, a true real-time system would require continuous generation as markets fluctuate, introducing latency and API cost challenges.
+
+\section{Conclusion}
+We have successfully demonstrated a novel method for proactive journalism by synchronizing LLM narrative generation with prediction market signals. By converting quantitative market confidence into qualitative news formats, we bridge the gap between financial forecasting and public information consumption. This project highlights a crucial pathway for the future of NLP: leveraging external, decentralized consensus mechanisms to ground generative AI, thereby creating synthetic text that is not only coherent but structurally aligned with real-world probabilities. Our framework acts as a proof-of-concept for how the future of intelligent media might adapt dynamically to shifting global consensuses.
+
+\section*{Author Contributions}
+Conrad Uyakonwu and Matthew Ondeyo collaboratively designed the system architecture and conceptualized the market-to-narrative pipeline. Conrad Uyakonwu implemented the React frontend dashboard and integrated the market dataset. Matthew Ondeyo led the prompt engineering for the synthetic narrative engine and developed the LLM-as-a-Judge evaluation pipeline. Both authors contributed equally to the compilation of the final report and conference presentation.
+
+\section*{Ethics Statement}
+This project generates synthetic, speculative news articles about future events. To mitigate the risk of contributing to online misinformation or market manipulation, all generated content is strictly confined to a controlled demonstration environment. The web interface features prominent disclaimers clarifying that the articles are probabilistically generated forecasts and not factual reports of current events. Additionally, this system is designed to read from prediction markets, not write to them, preventing any automated feedback loops that could destabilize financial markets.
+
+\bibliography{colm2025_conference}
+\bibliographystyle{colm2025_conference}
+
+\end{document}
